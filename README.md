@@ -36,6 +36,18 @@ py -m PyInstaller --onefile --noconsole --icon=icon.ico --name "CoverVault" cove
 
 También incluye un workflow de **GitHub Actions** (`.github/workflows/build-windows.yml`) que compila y adjunta `CoverVault.exe` automáticamente cada vez que publicás un tag `v*` (por ejemplo `v1.0.0`).
 
+## Capturas
+
+<img width="1919" height="1048" alt="08" src="https://github.com/user-attachments/assets/266ddf28-9d59-4c59-8c6f-7197d7525dd4" />
+<img width="1919" height="1047" alt="07" src="https://github.com/user-attachments/assets/c2fde0d2-1a1c-472c-ab32-ce38d23176e2" />
+<img width="1919" height="1046" alt="06" src="https://github.com/user-attachments/assets/3d002ae8-df6f-4fcb-bd49-87b0a4169dbd" />
+<img width="1919" height="1047" alt="05" src="https://github.com/user-attachments/assets/4f98dce4-307b-4011-b3fe-37ccc989e9fc" />
+<img width="1919" height="1048" alt="04" src="https://github.com/user-attachments/assets/596a4f03-d927-4ee0-bc17-12198b1663ae" />
+<img width="1919" height="1048" alt="03" src="https://github.com/user-attachments/assets/23fd53f7-d952-4fa1-8bd4-01b548227838" />
+<img width="1919" height="1045" alt="02" src="https://github.com/user-attachments/assets/5acc5fd8-de70-4af3-842d-1f277ae2ed56" />
+<img width="1919" height="1045" alt="01" src="https://github.com/user-attachments/assets/0b535b6f-c4d5-4294-8004-2db8bef156cb" />
+
+
 ## Contacto y soporte
 
 - Autor: **WeskerGTX**
