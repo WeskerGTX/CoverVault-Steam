@@ -38,14 +38,16 @@ También incluye un workflow de **GitHub Actions** (`.github/workflows/build-win
 
 ## Capturas
 
-<img width="1919" height="1048" alt="08" src="https://github.com/user-attachments/assets/266ddf28-9d59-4c59-8c6f-7197d7525dd4" />
-<img width="1919" height="1047" alt="07" src="https://github.com/user-attachments/assets/c2fde0d2-1a1c-472c-ab32-ce38d23176e2" />
-<img width="1919" height="1046" alt="06" src="https://github.com/user-attachments/assets/3d002ae8-df6f-4fcb-bd49-87b0a4169dbd" />
-<img width="1919" height="1047" alt="05" src="https://github.com/user-attachments/assets/4f98dce4-307b-4011-b3fe-37ccc989e9fc" />
-<img width="1919" height="1048" alt="04" src="https://github.com/user-attachments/assets/596a4f03-d927-4ee0-bc17-12198b1663ae" />
-<img width="1919" height="1048" alt="03" src="https://github.com/user-attachments/assets/23fd53f7-d952-4fa1-8bd4-01b548227838" />
-<img width="1919" height="1045" alt="02" src="https://github.com/user-attachments/assets/5acc5fd8-de70-4af3-842d-1f277ae2ed56" />
-<img width="1919" height="1045" alt="01" src="https://github.com/user-attachments/assets/0b535b6f-c4d5-4294-8004-2db8bef156cb" />
+<img width="1919" height="1046" alt="10" src="https://github.com/user-attachments/assets/ef149763-e765-489c-871e-0470f0e06a46" />
+<img width="1919" height="1048" alt="09" src="https://github.com/user-attachments/assets/f5d79ba7-16a1-409a-967d-a95a3f844ce1" />
+<img width="1919" height="1048" alt="08" src="https://github.com/user-attachments/assets/07273db9-0f32-4e6e-a774-95326011a3c1" />
+<img width="1919" height="1048" alt="07" src="https://github.com/user-attachments/assets/91ccbf1d-0bd4-4760-b5e4-4a82f0ea3679" />
+<img width="1919" height="1046" alt="06" src="https://github.com/user-attachments/assets/23341eee-6b02-4b24-a0ec-05339c8f3dbb" />
+<img width="1919" height="1047" alt="05" src="https://github.com/user-attachments/assets/a5f17b01-3d96-4314-ba07-31f90627876b" />
+<img width="1919" height="1046" alt="04" src="https://github.com/user-attachments/assets/96d27f24-3390-43f4-8275-9c55419e7e51" />
+<img width="1919" height="1046" alt="03" src="https://github.com/user-attachments/assets/df8722be-7069-40ef-822b-bc4f4a8d2e34" />
+<img width="1919" height="1046" alt="02" src="https://github.com/user-attachments/assets/afaee0e9-1420-46d8-b6e6-fddd34a007ea" />
+<img width="1919" height="1046" alt="01" src="https://github.com/user-attachments/assets/c366d412-225b-4fa8-9a2f-a84b108afd15" />
 
 
 ## Contacto y soporte
