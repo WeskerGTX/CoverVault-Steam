@@ -1,0 +1,17 @@
+# Python & PyInstaller
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.spec
+*.exe
+
+# Local user data & API keys (NEVER commit!)
+.steamgrid_sync.json
+.steamgrid_sync_owned_cache.json
+*.key
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
