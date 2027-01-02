@@ -36,7 +36,7 @@ Hacé doble clic en `build_exe.bat` o ejecutá:
 py -m PyInstaller --onefile --noconsole --icon=icon.ico --name "CoverVault" covervault.py
 ```
 
-También incluye un workflow de **GitHub Actions** (`.github/workflows/build-windows.yml`) que compila y adjunta `CoverVault.exe` automáticamente cada vez que publicás un tag `v*` (por ejemplo `v1.0.0`).
+También incluye un workflow de **GitHub Actions** (`.github/workflows/build-windows.yml`) que compila y adjunta `CoverVault.exe` automáticamente cada vez que publicás un tag `v*` (por ejemplo `v1.0.1`).
 
 ## Capturas
 
