@@ -54,7 +54,7 @@ except ImportError:
 
 APP_NAME = "CoverVault"
 APP_AUTHOR = "by WeskerGTX"
-APP_VERSION = "v1.0"
+APP_VERSION = "v1.0.1"
 
 SGDB_API_BASE = "https://www.steamgriddb.com/api/v2"
 SGDB_KEY_URL = "https://www.steamgriddb.com/profile/preferences/api"
@@ -62,7 +62,7 @@ STEAM_KEY_URL = "https://steamcommunity.com/dev/apikey"
 
 CONFIG_PATH = Path.home() / ".steamgrid_sync.json"
 OWNED_CACHE_PATH = Path.home() / ".steamgrid_sync_owned_cache.json"
-USER_AGENT = "CoverVault/1.0 (by WeskerGTX)"
+USER_AGENT = "CoverVault/1.0.1 (by WeskerGTX)"
 
 SLOT_SPECS: Dict[str, Dict[str, Any]] = {
     "capsule_p": {"label": "Vertical", "detail": "600×900", "suffix": "p", "dimensions": "600x900"},
@@ -311,8 +311,9 @@ def save_artwork(grid_dir: Path, appid: int, suffix: str, url: str, backup: bool
     grid_dir.mkdir(parents=True, exist_ok=True)
     existing = find_existing_slot_files(grid_dir, appid, suffix)
     if existing:
-        if backup:
-            bdir = grid_dir / "backup"
+        bdir = grid_dir / "backup"
+        # Solo se respalda la primera vez, para no pisar el original.
+        if backup and not find_existing_slot_files(bdir, appid, suffix):
             bdir.mkdir(parents=True, exist_ok=True)
             for f in existing:
                 shutil.copy2(f, bdir / f.name)
@@ -346,6 +347,10 @@ def extract_accent_from_url(url: str) -> Optional[str]:
         return f"#{int(r*255):02x}{int(g*255):02x}{int(b*255):02x}"
     except Exception:
         return None
+
+
+def _norm(text: str) -> str:
+    return "".join(c for c in text.casefold() if c.isalnum())
 
 
 class SteamGridDBClient:
@@ -397,6 +402,10 @@ class SteamGridDBClient:
             params.pop("dimensions", None)
             data = self._get_json(ep, params=params)
             items = data.get("data") if isinstance(data.get("data"), list) else []
+            if kind == "capsule_p":
+                items = [a for a in items if a.get("height", 0) > a.get("width", 0)]
+            elif kind == "capsule_h":
+                items = [a for a in items if a.get("width", 0) > a.get("height", 0)]
         return sorted(items, key=lambda x: x.get("score", 0), reverse=True)
 
 
@@ -495,14 +504,14 @@ class BridgeAPI:
             return {"ok": False, "error": "Todavía no existe la carpeta backup/."}
         restored = 0
         for suffix in ("p", "", "_hero", "_logo"):
-            for ext in (".png", ".jpg", ".jpeg", ".webp"):
-                bfile = backup_dir / f"{int(appid)}{suffix}{ext}"
-                if bfile.exists():
-                    for old in find_existing_slot_files(grid_dir, int(appid), suffix):
-                        old.unlink()
-                    shutil.copy2(bfile, grid_dir / bfile.name)
-                    restored += 1
-                    break
+            backups = find_existing_slot_files(backup_dir, int(appid), suffix)
+            if backups:
+                # Si v1.0 dejó varios respaldos, el más antiguo es el más cercano al original.
+                bfile = min(backups, key=lambda f: f.stat().st_mtime)
+                for old in find_existing_slot_files(grid_dir, int(appid), suffix):
+                    old.unlink()
+                shutil.copy2(bfile, grid_dir / bfile.name)
+                restored += 1
         if restored == 0:
             return {"ok": False, "error": "No hay copias de respaldo para este juego."}
         return {"ok": True, "count": restored}
@@ -647,14 +656,17 @@ class BridgeAPI:
         grid_dir = self.current_user_dir / "config" / "grid"
         backup = bool(self.cfg.get("backup", True))
         saved: List[str] = []
+        errors: List[str] = []
         for slot_key, spec in SLOT_SPECS.items():
             try:
                 assets = client.get_assets(slot_key, int(sgdb_id))
                 if assets:
                     save_artwork(grid_dir, int(appid), spec["suffix"], assets[0]["url"], backup=backup)
                     saved.append(spec["label"])
-            except Exception:
-                pass
+            except Exception as exc:
+                errors.append(f"{spec['label']}: {exc}")
+        if errors:
+            return {"ok": False, "saved": saved, "error": "; ".join(errors)}
         return {"ok": True, "saved": saved}
 
     def start_batch(self, targets: List[Dict[str, Any]], mode: str) -> Dict[str, Any]:
@@ -692,7 +704,7 @@ class BridgeAPI:
                     sg = None if is_ns else client.game_by_steam_appid(appid)
                     if not sg:
                         hits = client.search_games(name)
-                        sg = hits[0] if hits else None
+                        sg = next((h for h in hits if _norm(h.get("name", "")) == _norm(name)), None)
                     if not sg:
                         st["miss"] += 1
                         st["logs"].append({"t": "warn", "msg": f"? {name} (no encontrado en SteamGridDB)"})
@@ -1383,6 +1395,14 @@ HTML_UI = r"""<!DOCTYPE html>
     { id: 'Monochrome Pro', label: 'Monochrome Pro', color: '#e4e4e7' },
   ];
 
+  function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  function cssUrl(v) {
+    return `url("${String(v ?? '').replace(/["\\\n\r]/g, encodeURIComponent)}")`;
+  }
+
   function renderThemeMenu(activeTheme) {
     const dd = document.getElementById('themeDropdown');
     if (!dd) return;
@@ -1507,7 +1527,7 @@ HTML_UI = r"""<!DOCTYPE html>
 
   function handleMatches(res) {
     if (!res.ok) {
-      document.getElementById('gallery').innerHTML = `<div class="empty-state">${res.error}</div>`;
+      document.getElementById('gallery').innerHTML = `<div class="empty-state">${esc(res.error)}</div>`;
       setStatus(res.error);
       return;
     }
@@ -1545,7 +1565,7 @@ HTML_UI = r"""<!DOCTYPE html>
     gal.className = 'gallery' + (state.slot === 'capsule_p' ? '' : ' wide');
     gal.innerHTML = '<div class="empty-state">Cargando portadas…</div>';
     const res = await pywebview.api.get_assets(state.sgdbId, state.slot);
-    if (!res.ok) { gal.innerHTML = `<div class="empty-state">${res.error}</div>`; return; }
+    if (!res.ok) { gal.innerHTML = `<div class="empty-state">${esc(res.error)}</div>`; return; }
     state.assets = res.assets || [];
     if (res.accent && document.documentElement.getAttribute('data-theme') === 'Glass Dusk') {
       setAccent(res.accent);
@@ -1555,7 +1575,7 @@ HTML_UI = r"""<!DOCTYPE html>
       return;
     }
     const bg = document.getElementById('bgArt');
-    bg.style.backgroundImage = `url('${state.assets[0].thumb}')`;
+    bg.style.backgroundImage = cssUrl(state.assets[0].thumb);
     bg.classList.add('visible');
 
     gal.innerHTML = '';
@@ -1563,11 +1583,11 @@ HTML_UI = r"""<!DOCTYPE html>
     state.assets.forEach((a, i) => {
       const card = document.createElement('div');
       card.className = `art-card ${cls}` + (i === 0 ? ' selected' : '');
-      card.innerHTML = `<img src="${a.thumb}" loading="lazy"><div class="art-info"><b>${a.width}×${a.height}</b> • ${a.style}<br>${a.author} • ★ ${a.score}</div>`;
+      card.innerHTML = `<img src="${esc(a.thumb)}" loading="lazy"><div class="art-info"><b>${esc(a.width)}×${esc(a.height)}</b> • ${esc(a.style)}<br>${esc(a.author)} • ★ ${esc(a.score)}</div>`;
       card.onclick = () => {
         state.selectedAssetIdx = i;
         document.querySelectorAll('.art-card').forEach((c, idx) => c.classList.toggle('selected', idx === i));
-        bg.style.backgroundImage = `url('${a.thumb}')`;
+        bg.style.backgroundImage = cssUrl(a.thumb);
       };
       gal.appendChild(card);
     });
@@ -1593,7 +1613,10 @@ HTML_UI = r"""<!DOCTYPE html>
     if (res.ok) {
       setStatus(`✓ Listo: ${res.saved.join(', ') || 'sin imágenes'}. Reiniciá Steam.`);
       await loadGames();
-    } else setStatus('Error: ' + res.error);
+    } else {
+      await loadGames();
+      setStatus('Error: ' + res.error);
+    }
   }
 
   async function openSettings() {
