@@ -13,7 +13,7 @@ Aplicación de escritorio para Windows (también ejecutable en Linux/macOS con P
 - **Selector de fuentes:** 9 tipografías (algunas se cargan desde Google Fonts y requieren conexión).
 - **Biblioteca completa:** detecta juegos instalados en todas tus bibliotecas (`libraryfolders.vdf`), juegos No-Steam (`shortcuts.vdf`) y opcionalmente todos los juegos de tu cuenta mediante la Steam Web API.
 - **Actualización por lotes en vivo:** elegí entre los 4 tipos de imagen o solo portada vertical `600×900`, con barra de progreso, contadores, registro juego por juego y botón **Cancelar**.
-- **Respaldo y acceso rápido:** guarda copia en `config/grid/backup/` antes de reemplazar, incluye botones **↺ Restaurar backup** y **📁 Carpeta grid**.
+- **Respaldo y acceso rápido:** antes del primer reemplazo guarda una copia de tu portada en `config/grid/backup/` y no la pisa después. Incluye botones **↺ Restaurar backup** y **📁 Carpeta grid**.
 - **Privacidad limpia:** no incluye claves ni datos personales. Cada usuario ingresa sus propias API Keys, guardadas únicamente en `~/.steamgrid_sync.json`.
 
 ## Requisitos y ejecución desde código fuente
