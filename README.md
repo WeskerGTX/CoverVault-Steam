@@ -2,13 +2,15 @@
   <img src="icon.png" width="96" alt="CoverVault icon">
 </p>
 
-# CoverVault v1.0 by WeskerGTX
+# CoverVault v1.0.1 by WeskerGTX
 
 Aplicación de escritorio para Windows (también ejecutable en Linux/macOS con Python) que vincula tu biblioteca de **Steam** con **SteamGridDB** para buscar, previsualizar y aplicar portadas personalizadas (vertical 600×900, horizontal 920×430, Hero y Logo PNG).
 
 ## Características
 
-- **Menú `Themes` con 12 temas en vivo:** *Glass Dusk* (cristal ahumado con textura de grano y color de acento dinámico extraído de cada portada), *Steam Night*, *Steam Day*, *Midnight Violet*, *Cyber Amber*, *Nordic Frost*, *Crimson Velvet*, *Emerald Forest*, *Oceanic Teal*, *Sunset Coral*, *Sakura Light* y *Monochrome Pro*.
+- **Menú `Themes` con 36 temas en vivo**, incluido *Glass Dusk* (cristal ahumado con textura de grano y color de acento dinámico extraído de cada portada).
+- **Partículas de fondo:** 13 efectos animados, con opción para apagarlas.
+- **Selector de fuentes:** 9 tipografías (algunas se cargan desde Google Fonts y requieren conexión).
 - **Biblioteca completa:** detecta juegos instalados en todas tus bibliotecas (`libraryfolders.vdf`), juegos No-Steam (`shortcuts.vdf`) y opcionalmente todos los juegos de tu cuenta mediante la Steam Web API.
 - **Actualización por lotes en vivo:** elegí entre los 4 tipos de imagen o solo portada vertical `600×900`, con barra de progreso, contadores, registro juego por juego y botón **Cancelar**.
 - **Respaldo y acceso rápido:** guarda copia en `config/grid/backup/` antes de reemplazar, incluye botones **↺ Restaurar backup** y **📁 Carpeta grid**.
