@@ -457,6 +457,8 @@ class BridgeAPI:
             "appAuthor": APP_AUTHOR,
             "appVersion": APP_VERSION,
             "theme": self.cfg.get("theme", "Glass Dusk"),
+            "font": self.cfg.get("font", "system"),
+            "particles": self.cfg.get("particles", "constellation"),
             "hasSgdbKey": bool(str(self.cfg.get("api_key", "")).strip()),
             "hasSteamKey": bool(str(self.cfg.get("steam_api_key", "")).strip()),
             "sgdbKey": str(self.cfg.get("api_key", "")),
@@ -470,6 +472,14 @@ class BridgeAPI:
 
     def save_theme(self, theme: str) -> None:
         self.cfg["theme"] = theme
+        save_config(self.cfg)
+
+    def save_font(self, font_id: str) -> None:
+        self.cfg["font"] = font_id
+        save_config(self.cfg)
+
+    def save_particles(self, mode: str) -> None:
+        self.cfg["particles"] = mode
         save_config(self.cfg)
 
     def open_url(self, url: str) -> None:
@@ -765,6 +775,7 @@ HTML_UI = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <title>CoverVault by WeskerGTX</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&family=Outfit&family=Space+Grotesk&family=Rajdhani:wght@500;700&family=Exo+2&family=Orbitron&family=JetBrains+Mono&display=swap">
 <style>
   :root {
     --accent: #e06b8f;
@@ -963,7 +974,35 @@ HTML_UI = r"""<!DOCTYPE html>
   .theme-check { margin-left: auto; color: var(--accent); font-size: 11px; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--text); background: var(--bg); }
+  [data-theme="Neon Pulse"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,46,151,.22); --accent-ink: #ffffff; --bg: #0d061b; --bg-grad: radial-gradient(circle at 18% 12%, rgba(255,46,151,.22), transparent 45%), radial-gradient(circle at 82% 85%, rgba(0,229,255,.22), transparent 45%); --accent: #ff2e97; --accent2: #00e5ff; --glass: rgba(20,10,38,.78); --glass-strong: #160c29; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Prism Arcade"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(0,245,212,.22); --accent-ink: #031512; --bg: #090b10; --bg-grad: radial-gradient(circle at 15% 15%, rgba(0,245,212,.18), transparent 42%), radial-gradient(circle at 85% 20%, rgba(255,0,110,.16), transparent 42%), radial-gradient(circle at 50% 90%, rgba(255,190,11,.14), transparent 44%); --accent: #00f5d4; --accent2: #ff006e; --glass: rgba(15,19,28,.82); --glass-strong: #111520; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Vector Glow"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(247,37,133,.24); --accent-ink: #ffffff; --bg: #080912; --bg-grad: radial-gradient(circle at 15% 85%, rgba(247,37,133,.20), transparent 44%), radial-gradient(circle at 85% 15%, rgba(255,159,28,.18), transparent 44%); --accent: #f72585; --accent2: #ff9f1c; --glass: rgba(14,16,30,.82); --glass-strong: #101224; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Miami Vice"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(45,226,230,.22); --accent-ink: #04191b; --bg: #0d1220; --bg-grad: radial-gradient(circle at 12% 18%, rgba(255,95,162,.22), transparent 44%), radial-gradient(circle at 88% 82%, rgba(45,226,230,.20), transparent 44%); --accent: #2de2e6; --accent2: #ff5fa2; --glass: rgba(18,24,42,.80); --glass-strong: #141b30; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Laser Lime"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(163,255,18,.22); --accent-ink: #071200; --bg: #08100d; --bg-grad: radial-gradient(circle at 18% 15%, rgba(163,255,18,.18), transparent 44%), radial-gradient(circle at 82% 85%, rgba(0,245,212,.18), transparent 44%); --accent: #a3ff12; --accent2: #00f5d4; --glass: rgba(12,24,19,.82); --glass-strong: #0f1d17; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Hologram Violet"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(139,92,246,.24); --accent-ink: #0d071c; --bg: #0c0918; --bg-grad: radial-gradient(circle at 20% 15%, rgba(139,92,246,.24), transparent 44%), radial-gradient(circle at 80% 85%, rgba(34,211,238,.20), transparent 44%); --accent: #a78bfa; --accent2: #22d3ee; --glass: rgba(20,15,38,.80); --glass-strong: #17122c; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; }
+  [data-theme="Sunset Drive"] { --text: #fff1f2; --muted: #d0aeb9; --border: rgba(255,107,107,.26); --accent-ink: #1a060b; --bg: #160c18; --bg-grad: radial-gradient(circle at 18% 12%, rgba(255,107,107,.24), transparent 44%), radial-gradient(circle at 85% 85%, rgba(132,94,247,.22), transparent 46%); --accent: #ff6b6b; --accent2: #845ef7; --glass: rgba(31,17,36,.80); --glass-strong: #211226; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #d0aeb9; }
+  [data-theme="Ice Cyber"] { --text: #ecfeff; --muted: #93c5d4; --border: rgba(165,243,252,.26); --accent-ink: #041520; --bg: #07111a; --bg-grad: radial-gradient(circle at 20% 10%, rgba(165,243,252,.20), transparent 44%), radial-gradient(circle at 80% 85%, rgba(59,130,246,.22), transparent 46%); --accent: #67e8f9; --accent2: #3b82f6; --glass: rgba(12,26,40,.82); --glass-strong: #0f2032; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #93c5d4; }
+  [data-theme="Toxic Neon"] { --text: #f0fdf4; --muted: #a6b9ad; --border: rgba(74,222,128,.26); --accent-ink: #051c0d; --bg: #0b0a12; --bg-grad: radial-gradient(circle at 15% 15%, rgba(74,222,128,.20), transparent 44%), radial-gradient(circle at 85% 85%, rgba(192,132,252,.22), transparent 44%); --accent: #4ade80; --accent2: #c084fc; --glass: rgba(17,15,28,.82); --glass-strong: #131120; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #a6b9ad; }
+  [data-theme="Royal Indigo"] { --text: #eef2ff; --muted: #a5b4fc; --border: rgba(129,140,248,.28); --accent-ink: #0c0d24; --bg: #0b0c1e; --bg-grad: radial-gradient(circle at 20% 15%, rgba(99,102,241,.24), transparent 44%), radial-gradient(circle at 82% 82%, rgba(251,191,36,.18), transparent 44%); --accent: #818cf8; --accent2: #fbbf24; --glass: rgba(18,20,44,.82); --glass-strong: #141630; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #a5b4fc; }
+  [data-theme="Blood Moon"] { --text: #fef2f2; --muted: #fca5a5; --border: rgba(239,68,68,.28); --accent-ink: #1a0404; --bg: #14080a; --bg-grad: radial-gradient(circle at 18% 12%, rgba(239,68,68,.24), transparent 44%), radial-gradient(circle at 85% 85%, rgba(245,158,11,.18), transparent 44%); --accent: #f87171; --accent2: #f59e0b; --glass: rgba(30,13,16,.82); --glass-strong: #210e11; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #fca5a5; }
+  [data-theme="Minimal Slate"] { --text: #f1f5f9; --muted: #94a3b8; --border: rgba(148,163,184,.26); --accent-ink: #06131c; --bg: #0f1419; --bg-grad: radial-gradient(circle at 50% 0%, rgba(56,189,248,.14), transparent 48%); --accent: #38bdf8; --accent2: #94a3b8; --glass: rgba(22,28,36,.84); --glass-strong: #192029; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #94a3b8; }
+  [data-theme="Synthwave 84"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #fff; --bg: #170d2e; --bg-grad: radial-gradient(circle at 18% 12%, rgba(255,0,170,.24), transparent 42%), radial-gradient(circle at 82% 85%, rgba(0,229,255,.20), transparent 44%); --accent: #ff2a85; --glass: rgba(34,18,64,.78); --glass-strong: #241442; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #ff2a85; }
+  [data-theme="Neon Tokyo"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #04151c; --bg: #0b0e1f; --bg-grad: radial-gradient(circle at 12% 18%, rgba(0,240,255,.22), transparent 42%), radial-gradient(circle at 88% 75%, rgba(255,0,128,.20), transparent 44%); --accent: #00f0ff; --glass: rgba(17,22,46,.80); --glass-strong: #141a38; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #00f0ff; }
+  [data-theme="Cyberpunk Lime"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #111500; --bg: #0c0d0e; --bg-grad: radial-gradient(circle at 80% 15%, rgba(212,255,0,.18), transparent 42%), radial-gradient(circle at 18% 85%, rgba(0,255,157,.12), transparent 42%); --accent: #d4ff00; --glass: rgba(20,23,22,.82); --glass-strong: #161a18; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #d4ff00; }
+  [data-theme="Aurora Borealis"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #041a18; --bg: #07131a; --bg-grad: radial-gradient(circle at 20% 12%, rgba(45,212,191,.22), transparent 44%), radial-gradient(circle at 80% 82%, rgba(168,85,247,.20), transparent 46%); --accent: #2dd4bf; --glass: rgba(12,27,36,.80); --glass-strong: #0f212c; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #2dd4bf; }
+  [data-theme="Dracula"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #1b1626; --bg: #1e1f29; --bg-grad: radial-gradient(circle at 20% 15%, rgba(189,147,249,.18), transparent 44%), radial-gradient(circle at 80% 80%, rgba(255,121,198,.14), transparent 44%); --accent: #bd93f9; --glass: rgba(40,42,54,.84); --glass-strong: #282a36; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #bd93f9; }
+  [data-theme="Catppuccin Mocha"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #11111b; --bg: #181825; --bg-grad: radial-gradient(circle at 18% 12%, rgba(203,166,247,.16), transparent 44%), radial-gradient(circle at 82% 85%, rgba(137,180,250,.15), transparent 44%); --accent: #cba6f7; --glass: rgba(30,30,46,.84); --glass-strong: #1e1e2e; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #cba6f7; }
+  [data-theme="Obsidian Gold"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(212,175,55,.22); --accent-ink: #120e02; --bg: #0c0c0f; --bg-grad: radial-gradient(circle at 80% 12%, rgba(212,175,55,.18), transparent 44%); --accent: #d4af37; --glass: rgba(20,20,25,.84); --glass-strong: #16161c; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #d4af37; }
+  [data-theme="Ocean Deep"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #041422; --bg: #071426; --bg-grad: radial-gradient(circle at 50% 0%, rgba(56,189,248,.18), transparent 52%); --accent: #38bdf8; --glass: rgba(12,30,54,.80); --glass-strong: #0e2440; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #38bdf8; }
+  [data-theme="Vaporwave"] { --text: #eef1f7; --muted: #98a2b3; --border: rgba(255,255,255,.10); --accent-ink: #1e0826; --bg: #22163b; --bg-grad: radial-gradient(circle at 15% 15%, rgba(255,113,206,.26), transparent 44%), radial-gradient(circle at 85% 80%, rgba(1,205,254,.22), transparent 45%); --accent: #ff71ce; --glass: rgba(46,29,76,.78); --glass-strong: #311e52; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #98a2b3; --accent2: #ff71ce; }
+  [data-theme="CRT Phosphor"] { --text: #d6ffd8; --muted: #76b87c; --border: rgba(57,255,20,.22); --accent-ink: #021203; --bg: #040d06; --bg-grad: radial-gradient(circle at 50% 45%, rgba(57,255,20,.14), transparent 55%); --accent: #39ff14; --glass: rgba(8,24,11,.84); --glass-strong: #0a1f0e; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #76b87c; --accent2: #39ff14; }
+  [data-theme="Amber Terminal"] { --text: #ffe5ad; --muted: #c2994c; --border: rgba(255,176,0,.24); --accent-ink: #1a0f00; --bg: #120b02; --bg-grad: radial-gradient(circle at 50% 40%, rgba(255,176,0,.14), transparent 52%); --accent: #ffb000; --glass: rgba(28,18,5,.86); --glass-strong: #211506; --card: rgba(255,255,255,.05); --card-hover: rgba(255,255,255,.09); --dim: #c2994c; --accent2: #ffb000; }
+  [data-theme="Game Boy"] { --text: #0f380f; --muted: #2a5514; --border: rgba(15,56,15,.28); --accent-ink: #9bbc0f; --bg: #8bac0f; --bg-grad: radial-gradient(circle at 20% 10%, rgba(155,188,15,.45), transparent 48%); --accent: #0f380f; --glass: rgba(155,188,15,.84); --glass-strong: #9bbc0f; --card: rgba(15,56,15,.08); --card-hover: rgba(15,56,15,.12); --dim: #2a5514; --accent2: #0f380f; }
+  .theme-dropdown { max-height: 70vh; overflow-y: auto; }
+  #bg-particles { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: .78; }
+
+  html, body { height: 100%; overflow: hidden; font-family: var(--font-ui, "Segoe UI", system-ui, sans-serif); color: var(--text); background: var(--bg-grad, none), var(--bg); }
+  button, input, select { font-family: inherit; }
 
   /* Fondo dinámico difuminado + grano sutil (estilo Glass Dusk) */
   .bg-art {
@@ -1004,7 +1043,7 @@ HTML_UI = r"""<!DOCTYPE html>
     transition: all 0.18s ease; outline: none;
   }
   .pill-btn:hover, .theme-select:hover { background: var(--card-hover); border-color: var(--border-accent); }
-  .pill-btn.primary { background: var(--accent); color: #0c0d12; border-color: transparent; }
+  .pill-btn.primary { background: var(--accent); color: var(--accent-ink, #0c0d12); border-color: transparent; }
   .pill-btn.primary:hover { filter: brightness(1.1); }
   .theme-select option { background: #14151c; color: #f3f1f7; }
 
@@ -1079,7 +1118,7 @@ HTML_UI = r"""<!DOCTYPE html>
     cursor: pointer; transition: all 0.16s ease;
   }
   .tab:hover { background: var(--card-hover); color: var(--text); }
-  .tab.active { background: var(--accent); color: #0c0d12; border-color: transparent; }
+  .tab.active { background: var(--accent); color: var(--accent-ink, #0c0d12); border-color: transparent; }
 
   .gallery {
     flex: 1; overflow-y: auto; padding: 14px 22px 20px;
@@ -1170,6 +1209,7 @@ HTML_UI = r"""<!DOCTYPE html>
 <body>
 <div class="bg-art" id="bgArt"></div>
 <div class="bg-grain"></div>
+<canvas id="bg-particles"></canvas>
 
 <div class="app">
   <header class="topbar">
@@ -1180,6 +1220,14 @@ HTML_UI = r"""<!DOCTYPE html>
     <div class="nav-pills">
       <span class="status-dot" id="pillSgdb">● SGDB</span>
       <span class="status-dot" id="pillSteam">● Steam</span>
+      <div class="theme-menu-wrap">
+        <button class="pill-btn" onclick="toggleMenu(event, 'fontsDropdown')">Aa Fuentes ▾</button>
+        <div class="theme-dropdown" id="fontsDropdown"></div>
+      </div>
+      <div class="theme-menu-wrap">
+        <button class="pill-btn" onclick="toggleMenu(event, 'particlesDropdown')">✧ Partículas ▾</button>
+        <div class="theme-dropdown" id="particlesDropdown"></div>
+      </div>
       <div class="theme-menu-wrap" id="themeMenuWrap">
         <button class="pill-btn" id="themesBtn" onclick="toggleThemeMenu(event)">✦ Themes ▾</button>
         <div class="theme-dropdown" id="themeDropdown"></div>
@@ -1392,6 +1440,30 @@ HTML_UI = r"""<!DOCTYPE html>
     { id: 'Oceanic Teal', label: 'Oceanic Teal', color: '#2dd4bf' },
     { id: 'Sunset Coral', label: 'Sunset Coral', color: '#ff8a65' },
     { id: 'Sakura Light', label: 'Sakura Light', color: '#e11d48' },
+    { id: 'Neon Pulse', label: 'Neon Pulse', color: '#ff2e97' },
+    { id: 'Prism Arcade', label: 'Prism Arcade', color: '#00f5d4' },
+    { id: 'Vector Glow', label: 'Vector Glow', color: '#f72585' },
+    { id: 'Miami Vice', label: 'Miami Vice', color: '#2de2e6' },
+    { id: 'Laser Lime', label: 'Laser Lime', color: '#a3ff12' },
+    { id: 'Hologram Violet', label: 'Hologram Violet', color: '#a78bfa' },
+    { id: 'Sunset Drive', label: 'Sunset Drive', color: '#ff6b6b' },
+    { id: 'Ice Cyber', label: 'Ice Cyber', color: '#67e8f9' },
+    { id: 'Toxic Neon', label: 'Toxic Neon', color: '#4ade80' },
+    { id: 'Royal Indigo', label: 'Royal Indigo', color: '#818cf8' },
+    { id: 'Blood Moon', label: 'Blood Moon', color: '#f87171' },
+    { id: 'Minimal Slate', label: 'Minimal Slate', color: '#38bdf8' },
+    { id: 'Synthwave 84', label: 'Synthwave 84', color: '#ff2a85' },
+    { id: 'Neon Tokyo', label: 'Neon Tokyo', color: '#00f0ff' },
+    { id: 'Cyberpunk Lime', label: 'Cyberpunk Lime', color: '#d4ff00' },
+    { id: 'Aurora Borealis', label: 'Aurora Borealis', color: '#2dd4bf' },
+    { id: 'Dracula', label: 'Dracula', color: '#bd93f9' },
+    { id: 'Catppuccin Mocha', label: 'Catppuccin Mocha', color: '#cba6f7' },
+    { id: 'Obsidian Gold', label: 'Obsidian Gold', color: '#d4af37' },
+    { id: 'Ocean Deep', label: 'Ocean Deep', color: '#38bdf8' },
+    { id: 'Vaporwave', label: 'Vaporwave', color: '#ff71ce' },
+    { id: 'CRT Phosphor', label: 'CRT Phosphor', color: '#39ff14' },
+    { id: 'Amber Terminal', label: 'Amber Terminal', color: '#ffb000' },
+    { id: 'Game Boy', label: 'Game Boy', color: '#0f380f' },
     { id: 'Monochrome Pro', label: 'Monochrome Pro', color: '#e4e4e7' },
   ];
 
@@ -1402,6 +1474,260 @@ HTML_UI = r"""<!DOCTYPE html>
   function cssUrl(v) {
     return `url("${String(v ?? '').replace(/["\\\n\r]/g, encodeURIComponent)}")`;
   }
+
+const FONTS = [
+  ['system', 'Segoe UI (Moderno)', '"Segoe UI", system-ui, -apple-system, sans-serif'],
+  ['inter', 'Inter (Limpio)', '"Inter", "Segoe UI", system-ui, sans-serif'],
+  ['outfit', 'Outfit (Geométrico)', '"Outfit", "Segoe UI", system-ui, sans-serif'],
+  ['space', 'Space Grotesk (Tech)', '"Space Grotesk", "Segoe UI", system-ui, sans-serif'],
+  ['rajdhani', 'Rajdhani (Gamer)', '"Rajdhani", "Segoe UI", system-ui, sans-serif'],
+  ['exo2', 'Exo 2 (Cyber)', '"Exo 2", "Segoe UI", system-ui, sans-serif'],
+  ['orbitron', 'Orbitron (Futurista)', '"Orbitron", "Segoe UI", system-ui, sans-serif'],
+  ['mono', 'JetBrains Mono (Retro)', '"JetBrains Mono", Consolas, monospace'],
+  ['trebuchet', 'Trebuchet MS (Clásico)', '"Trebuchet MS", "Segoe UI", sans-serif'],
+];
+
+const PARTICLE_MODES = [
+  ['off', 'Off'],
+  ['constellation', 'Constelaciones'],
+  ['fireflies', 'Luciérnagas neón'],
+  ['neon-grid', 'Grilla retro synth'],
+  ['waves', 'Ondas synth'],
+  ['pulse-rings', 'Ondas expansivas'],
+  ['diamonds', 'Rombos flotantes'],
+  ['matrix-rain', 'Lluvia digital'],
+  ['aurora-orbs', 'Orbes aurora'],
+  ['spark-lines', 'Estelas neón'],
+  ['dots', 'Puntos'],
+  ['snow', 'Nieve'],
+  ['embers', 'Ascuas'],
+  ['stars', 'Estrellas'],
+];
+let particlesMode = 'off';
+let _pRaf = null;
+let _pItems = [];
+let _pGridOffset = 0;
+function _hexToRGB(raw, fallback) {
+  const h = (raw || '').trim().replace('#', '');
+  if (h.length === 6) return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  if (h.length === 3) return [parseInt(h[0]+h[0],16), parseInt(h[1]+h[1],16), parseInt(h[2]+h[2],16)];
+  return fallback;
+}
+function _getThemeDualRGB() {
+  const cs = getComputedStyle(document.documentElement);
+  const c1 = _hexToRGB(cs.getPropertyValue('--accent'), [255, 46, 151]);
+  const c2 = _hexToRGB(cs.getPropertyValue('--accent2'), c1);
+  return [c1, c2];
+}
+function startParticles(mode) {
+  particlesMode = mode || 'off';
+  const canvas = document.getElementById('bg-particles');
+  if (!canvas) return;
+  if (_pRaf) { cancelAnimationFrame(_pRaf); _pRaf = null; }
+  const ctx = canvas.getContext('2d');
+  const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+  resize();
+  window.onresize = resize;
+  if (particlesMode === 'off') {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    return;
+  }
+  const m = particlesMode;
+  const count = m === 'aurora-orbs' ? 9
+    : (m === 'pulse-rings' ? 8
+    : (m === 'matrix-rain' ? Math.max(24, Math.floor(canvas.width / 34))
+    : (m === 'spark-lines' ? 38
+    : (m === 'stars' ? 120
+    : (m === 'constellation' ? 68
+    : (m === 'diamonds' ? 36 : 72))))));
+  _pItems = Array.from({ length: count }, (_, idx) => ({
+    x: m === 'matrix-rain' ? idx * (canvas.width / count) + 10 : Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    r: m === 'aurora-orbs' ? (Math.random() * 120 + 95)
+      : (m === 'pulse-rings' ? (Math.random() * 80 + 10)
+      : (m === 'diamonds' ? (Math.random() * 10 + 5)
+      : (m === 'fireflies' ? (Math.random() * 3.0 + 1.4)
+      : (m === 'stars' ? Math.random() * 1.9 + 0.5 : Math.random() * 2.4 + 0.8)))),
+    vx: m === 'spark-lines' ? (Math.random() * 1.5 + 0.65)
+      : (m === 'matrix-rain' ? 0
+      : (Math.random() - 0.5) * (m === 'aurora-orbs' ? 0.35 : (m === 'snow' ? 0.5 : 0.6))),
+    vy: m === 'matrix-rain' ? (Math.random() * 2.2 + 1.2)
+      : (m === 'snow' ? (Math.random() * 1.0 + 0.4)
+      : (m === 'embers' ? -(Math.random() * 1.15 + 0.4)
+      : (m === 'spark-lines' ? -(Math.random() * 0.75 + 0.3)
+      : (Math.random() - 0.5) * (m === 'aurora-orbs' ? 0.3 : 0.5)))),
+    a: m === 'aurora-orbs' ? 0.12 : (Math.random() * 0.58 + 0.25),
+    tw: Math.random() * Math.PI * 2,
+    alt: idx % 2 === 1,
+    len: Math.random() * 65 + 32,
+  }));
+  let phase = 0;
+  const tick = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const [c1, c2] = _getThemeDualRGB();
+    const w = canvas.width, h = canvas.height;
+    phase += 0.015;
+    if (m === 'neon-grid') {
+      const horizon = h * 0.50;
+      _pGridOffset = (_pGridOffset + 0.5) % 44;
+      ctx.save(); ctx.lineWidth = 1.1;
+      for (let i = -16; i <= 16; i++) {
+        const bx = w * 0.5 + i * (w * 0.085);
+        const grad = ctx.createLinearGradient(w * 0.5, horizon, bx, h);
+        grad.addColorStop(0, `rgba(${c2[0]},${c2[1]},${c2[2]},0.03)`);
+        grad.addColorStop(1, `rgba(${c1[0]},${c1[1]},${c1[2]},0.28)`);
+        ctx.strokeStyle = grad;
+        ctx.beginPath(); ctx.moveTo(w * 0.5, horizon); ctx.lineTo(bx, h); ctx.stroke();
+      }
+      for (let row = 0; row < 14; row++) {
+        const t = ((row * 44 + _pGridOffset) / (14 * 44));
+        const y = horizon + Math.pow(t, 1.85) * (h - horizon);
+        ctx.strokeStyle = `rgba(${c2[0]},${c2[1]},${c2[2]},${(0.06 + t * 0.22).toFixed(3)})`;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (m === 'waves') {
+      for (let k = 0; k < 5; k++) {
+        const c = k % 2 === 0 ? c1 : c2;
+        ctx.beginPath();
+        const baseY = h * (0.28 + k * 0.14);
+        for (let x = 0; x <= w; x += 18) {
+          const y = baseY + Math.sin(x * 0.006 + phase + k * 1.1) * (20 + k * 5);
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},0.20)`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+    } else if (m === 'pulse-rings') {
+      for (const p of _pItems) {
+        p.r += 0.55;
+        if (p.r > 135) { p.r = 8; p.x = Math.random() * w; p.y = Math.random() * h; }
+        const c = p.alt ? c2 : c1;
+        const alpha = Math.max(0, 0.28 * (1 - p.r / 135));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.3; ctx.stroke();
+      }
+    } else if (m === 'diamonds') {
+      for (const p of _pItems) {
+        p.x += p.vx; p.y += p.vy; p.tw += 0.012;
+        if (p.x < -20) p.x = w + 20; if (p.x > w + 20) p.x = -20;
+        if (p.y < -20) p.y = h + 20; if (p.y > h + 20) p.y = -20;
+        const c = p.alt ? c2 : c1;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.tw);
+        ctx.strokeStyle = `rgba(${c[0]},${c[1]},${c[2]},${(p.a * 0.65).toFixed(2)})`;
+        ctx.lineWidth = 1.3;
+        ctx.strokeRect(-p.r, -p.r, p.r * 2, p.r * 2);
+        ctx.restore();
+      }
+    } else if (m === 'matrix-rain') {
+      ctx.font = '12px Consolas, monospace';
+      for (const p of _pItems) {
+        p.y += p.vy;
+        if (p.y > h + 60) { p.y = -Math.random() * 80; }
+        const c = p.alt ? c2 : c1;
+        for (let t = 0; t < 6; t++) {
+          const ch = (t + Math.floor(p.y * 0.1)) % 2 === 0 ? '1' : '0';
+          ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${((6 - t) * 0.065).toFixed(3)})`;
+          ctx.fillText(ch, p.x, p.y - t * 14);
+        }
+      }
+    } else if (m === 'aurora-orbs') {
+      for (const p of _pItems) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -p.r) p.x = w + p.r; if (p.x > w + p.r) p.x = -p.r;
+        if (p.y < -p.r) p.y = h + p.r; if (p.y > h + p.r) p.y = -p.r;
+        const c = p.alt ? c2 : c1;
+        const rg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        rg.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},0.19)`);
+        rg.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+        ctx.fillStyle = rg;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    } else if (m === 'spark-lines') {
+      for (const p of _pItems) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x > w + p.len) { p.x = -p.len; p.y = Math.random() * h; }
+        if (p.y < -p.len) { p.y = h + p.len; p.x = Math.random() * w; }
+        const c = p.alt ? c2 : c1;
+        const lg = ctx.createLinearGradient(p.x - p.len, p.y + p.len * 0.4, p.x, p.y);
+        lg.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+        lg.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},${(p.a * 0.78).toFixed(2)})`);
+        ctx.strokeStyle = lg; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(p.x - p.len, p.y + p.len * 0.4); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+    } else {
+      for (const p of _pItems) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -10) p.x = w + 10; if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10; if (p.y > h + 10) p.y = -10;
+        p.tw += 0.03;
+        const c = p.alt ? c2 : c1;
+        const alpha = (m === 'stars' || m === 'fireflies') ? Math.max(0.10, p.a * (0.48 + 0.52 * Math.sin(p.tw))) : p.a;
+        if (m === 'fireflies') {
+          const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5.5);
+          glow.addColorStop(0, `rgba(${c[0]},${c[1]},${c[2]},${(alpha * 0.62).toFixed(2)})`);
+          glow.addColorStop(1, `rgba(${c[0]},${c[1]},${c[2]},0)`);
+          ctx.fillStyle = glow;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5.5, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${alpha.toFixed(2)})`;
+        ctx.fill();
+      }
+      if (m === 'constellation') {
+        for (let i = 0; i < _pItems.length; i++) {
+          for (let j = i + 1; j < _pItems.length; j++) {
+            const dx = _pItems[i].x - _pItems[j].x;
+            const dy = _pItems[i].y - _pItems[j].y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              const ca = _pItems[i].alt ? c2 : c1;
+              ctx.beginPath(); ctx.moveTo(_pItems[i].x, _pItems[i].y); ctx.lineTo(_pItems[j].x, _pItems[j].y);
+              ctx.strokeStyle = `rgba(${ca[0]},${ca[1]},${ca[2]},${(0.24 * (1 - dist / 135)).toFixed(3)})`;
+              ctx.lineWidth = 0.95; ctx.stroke();
+            }
+          }
+        }
+      }
+    }
+    _pRaf = requestAnimationFrame(tick);
+  };
+  _pRaf = requestAnimationFrame(tick);
+}
+
+  function applyFont(id) {
+    const found = FONTS.find(f => f[0] === id) || FONTS[0];
+    document.documentElement.style.setProperty('--font-ui', found[2]);
+  }
+
+  function renderOptions(menuId, list, active, pick) {
+    const menu = document.getElementById(menuId);
+    menu.innerHTML = '';
+    for (const [id, label, stack] of list) {
+      const b = document.createElement('button');
+      b.className = 'theme-opt' + (id === active ? ' active' : '');
+      b.textContent = label;
+      if (stack) b.style.fontFamily = stack;
+      b.onclick = () => { menu.classList.remove('open'); pick(id); renderOptions(menuId, list, id, pick); };
+      menu.appendChild(b);
+    }
+  }
+
+  function setupExtras(font, particles) {
+    applyFont(font);
+    renderOptions('fontsDropdown', FONTS, font, id => { applyFont(id); pywebview.api.save_font(id); });
+    startParticles(particles);
+    renderOptions('particlesDropdown', PARTICLE_MODES, particles, id => { startParticles(id); pywebview.api.save_particles(id); });
+  }
+
+  function toggleMenu(e, menuId) {
+    e.stopPropagation();
+    document.querySelectorAll('.theme-dropdown').forEach(d => d.classList.toggle('open', d.id === menuId && !d.classList.contains('open')));
+  }
+
+  document.addEventListener('click', () => document.querySelectorAll('.theme-dropdown').forEach(d => d.classList.remove('open')));
 
   function renderThemeMenu(activeTheme) {
     const dd = document.getElementById('themeDropdown');
@@ -1421,7 +1747,9 @@ HTML_UI = r"""<!DOCTYPE html>
 
   function toggleThemeMenu(e) {
     e.stopPropagation();
-    document.getElementById('themeDropdown').classList.toggle('open');
+    const dd = document.getElementById('themeDropdown');
+    document.querySelectorAll('.theme-dropdown').forEach(d => { if (d !== dd) d.classList.remove('open'); });
+    dd.classList.toggle('open');
   }
 
   document.addEventListener('click', (e) => {
@@ -1455,6 +1783,7 @@ HTML_UI = r"""<!DOCTYPE html>
     document.getElementById('appTitle').textContent = init.appName;
     document.getElementById('appAuthor').textContent = `${init.appAuthor} • ${init.appVersion}`;
     renderThemeMenu(init.theme);
+    setupExtras(init.font, init.particles);
     document.documentElement.setAttribute('data-theme', init.theme);
     updatePills(init);
     await loadGames();
